@@ -420,34 +420,6 @@ const HistoryPage: React.FC<HistoryPageProps> = ({
         });
     };
 
-    const applyFilter = () => {
-        getReportRecordsRequest({
-            startCursor: "",
-            filter: {
-                startDate: reportDialogStatus.startDate,
-                endDate: reportDialogStatus.endDate,
-                tags: reportDialogStatus.tags || []
-            }
-        });
-        setReportDialogStatus({
-            ...reportDialogStatus,
-            isOpen: false
-        });
-    };
-
-    const resetFilter = () => {
-        if (!history.isRecentlyPosted) {
-            getRecentlyPostedRequest({
-                startCursor: ""
-            });
-        }
-
-        setReportDialogStatus({
-            ...reportDialogStatus,
-            isOpen: false
-        });
-    };
-
     const generateReport = () => {
         if (
             reportDialogStatus.endDate - reportDialogStatus.startDate >

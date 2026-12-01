@@ -8,6 +8,7 @@ import {
     BulkUpdateAction,
     RevertOperationAction,
     UpdateOperationAction,
+    LoadRecentOperationsAction,
 } from "../redux/actions/operationActions";
 import {call, put} from "redux-saga/effects";
 import OperationApi from "../api/operation";
@@ -64,6 +65,18 @@ export function* createOperation(action: CreateOperationAction) {
             params: {...action.params, error: e.message},
         });
     }
+}
+
+export function* loadRecentOperations(action: LoadRecentOperationsAction) {
+    try {
+        yield put({type: types.BEGIN_API_CALL});
+        const {data} = yield call(OperationApi.loadRecentOperations, action.params);
+        yield put({type: types.LOAD_RECENT_OPERATIONS_SUCCESS, data});
+    } catch (e: any) {
+        yield put({type: types.API_CALL_ERROR});
+        yield put({type: types.LOAD_RECENT_OPERATIONS_FAILURE, params: {...action.params, error: e.message}});
+    }
+
 }
 
 export function* updateOperation(action: UpdateOperationAction) {

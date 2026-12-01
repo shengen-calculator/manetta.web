@@ -35,6 +35,13 @@ export default function messageReducer(
                 text: action.text,
             };
 
+        case types.LOAD_RECENT_OPERATIONS_FAILURE:
+            return {
+                ...state,
+                type: 'error',
+                text: action.params.error
+            };
+
         case types.CREATE_OPERATION_FAILURE:
             return {
                 ...state,

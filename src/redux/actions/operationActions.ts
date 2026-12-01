@@ -14,11 +14,6 @@ export type GetReportRecordsAction = {
     params: GetReportRecordsParams;
 };
 
-export type GetReportRecordsAction = {
-    type: types.GET_REPORT_RECORDS_REQUEST
-    params: GetReportRecordsParams
-}
-
 export type PostOperationsAction = {
     type: types.POST_OPERATIONS_REQUEST;
     params: PostOperationsParams;
@@ -27,6 +22,11 @@ export type PostOperationsAction = {
 export type CreateOperationAction = {
     type: types.CREATE_OPERATION_REQUEST;
     params: CreateOperationParams;
+};
+
+export type LoadRecentOperationsAction = {
+    type: types.LOAD_RECENT_OPERATIONS_REQUEST;
+    params: LoadRecentOperationsParams;
 };
 
 export type UpdateOperationAction = {
@@ -75,6 +75,12 @@ export function createOperationRequest(
     params: CreateOperationParams,
 ): CreateOperationAction {
     return {type: types.CREATE_OPERATION_REQUEST, params};
+}
+
+export function loadRecentOperationsRequest(
+    params: LoadRecentOperationsParams,
+): LoadRecentOperationsAction {
+    return {type: types.LOAD_RECENT_OPERATIONS_REQUEST, params};
 }
 
 export function deleteOperationRequest(

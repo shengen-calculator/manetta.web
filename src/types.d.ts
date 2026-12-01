@@ -95,6 +95,10 @@ interface RevertOperationParams {
     docNumber: number;
 }
 
+interface LoadRecentOperationsParams {
+    group: string;
+}
+
 interface CreateOperationParams extends OperationBase {
     id: undefined;
     date: string;
@@ -197,4 +201,5 @@ interface HeadCell {
 interface OperationTemplate {
     title: string;
     description: string;
+    group: string;
 }
