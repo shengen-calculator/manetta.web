@@ -28,6 +28,7 @@ export default function historyReducer(
                 filter: {
                     startDate: action.params.filter.startDate,
                     endDate: action.params.filter.endDate,
+
                     tags: action.params.filter.tags,
                 },
                 cursor: action.params.startCursor,
@@ -119,6 +120,12 @@ export default function historyReducer(
                         : item,
                 ),
             };
+
+        case types.GET_REPORT_RECORDS_FAILURE:
+            return {
+                ...state,
+                status: "NOT_DEFINED"
+            }
 
         case types.REVERT_OPERATION_REQUEST:
             return {
