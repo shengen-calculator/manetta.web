@@ -9,6 +9,12 @@ type FilterParams = {
     tags: string[];
 };
 
+type FilterParams = {
+    startDate: number,
+    endDate: number,
+    tags: string []
+}
+
 interface AuthenticationParams {
     email: string;
     password: string;
@@ -37,6 +43,11 @@ interface GetRecentlyPostedParams {
 interface GetReportRecordsParams {
     startCursor: string;
     filter: FilterParams;
+}
+
+interface GetReportRecordsParams {
+    startCursor: string,
+    filter: FilterParams
 }
 
 interface DeleteOperationParams {

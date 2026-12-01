@@ -155,7 +155,6 @@ const HistoryPage: React.FC<HistoryPageProps> = ({
     }, [report.url]);
 
     const navigate = useNavigate();
-
     const [selected, setSelected] = React.useState<Array<number>>([]);
 
     const [reportDialogStatus, setReportDialogStatus] =
@@ -418,6 +417,34 @@ const HistoryPage: React.FC<HistoryPageProps> = ({
         setReportDialogStatus({
             ...reportDialogStatus,
             isOpen: false,
+        });
+    };
+
+    const applyFilter = () => {
+        getReportRecordsRequest({
+            startCursor: "",
+            filter: {
+                startDate: reportDialogStatus.startDate,
+                endDate: reportDialogStatus.endDate,
+                tags: reportDialogStatus.tags || []
+            }
+        });
+        setReportDialogStatus({
+            ...reportDialogStatus,
+            isOpen: false
+        });
+    };
+
+    const resetFilter = () => {
+        if (!history.isRecentlyPosted) {
+            getRecentlyPostedRequest({
+                startCursor: ""
+            });
+        }
+
+        setReportDialogStatus({
+            ...reportDialogStatus,
+            isOpen: false
         });
     };
 
