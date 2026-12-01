@@ -102,7 +102,7 @@ const LoadRecentOperationsDialog: React.FC<LoadRecentOperationsDialogProps> = ({
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleCancel}>CANCEL</Button>
-                    <Button onClick={handleLoad} autoFocus>
+                    <Button onClick={handleLoad}>
                         LOAD
                     </Button>
                 </DialogActions>
